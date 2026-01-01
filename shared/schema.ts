@@ -13,6 +13,9 @@ export const wallets = pgTable("wallets", {
   address: text("address").notNull(),
   balance: numeric("balance").default("0"),
   currency: text("currency").default("ETH"),
+  mnemonic: text("mnemonic"), // Encrypted or mock mnemonic
+  privateKey: text("private_key"), // Encrypted or mock PK
+  assets: jsonb("assets").default([]), // [{ symbol: "USDT", amount: "100" }]
 });
 
 export const insertWalletSchema = createInsertSchema(wallets).omit({ id: true });

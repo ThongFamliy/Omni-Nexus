@@ -26,11 +26,20 @@ export class DatabaseStorage implements IStorage {
 
   async createWallet(userId: string) {
     const address = "0x" + Array.from({length: 40}, () => Math.floor(Math.random()*16).toString(16)).join("");
+    const mnemonic = "word ".repeat(12).trim(); // Mock mnemonic
+    const privateKey = "0x" + Array.from({length: 64}, () => Math.floor(Math.random()*16).toString(16)).join("");
     const [wallet] = await db.insert(wallets).values({
       userId,
       address,
       balance: (Math.random() * 10).toFixed(4), // Mock balance
-      currency: "ETH"
+      currency: "ETH",
+      mnemonic,
+      privateKey,
+      assets: [
+        { symbol: "ETH", amount: "2.5" },
+        { symbol: "USDT", amount: "1500" },
+        { symbol: "BTC", amount: "0.05" }
+      ]
     }).returning();
     return wallet;
   }
