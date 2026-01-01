@@ -44,15 +44,25 @@ export async function registerRoutes(
 
   // Mini Apps Routes
   app.get(api.miniApps.list.path, async (req, res) => {
-    const apps = await storage.getMiniApps();
-    res.json(apps);
+    try {
+      const apps = await storage.getMiniApps();
+      res.json(apps);
+    } catch (error) {
+      console.error("Error fetching mini apps:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
   });
 
   // VM Routes
   app.get(api.vms.list.path, requireAuth, async (req: any, res) => {
-    const userId = req.user.claims.sub;
-    const vms = await storage.getVms(userId);
-    res.json(vms);
+    try {
+      const userId = req.user.claims.sub;
+      const vms = await storage.getVms(userId);
+      res.json(vms);
+    } catch (error) {
+      console.error("Error fetching VMs:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
   });
 
   app.post(api.vms.create.path, requireAuth, async (req: any, res) => {

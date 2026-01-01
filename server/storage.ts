@@ -37,17 +37,26 @@ export class DatabaseStorage implements IStorage {
 
   // Mini Apps
   async getMiniApps() {
-    return db.select().from(miniApps);
+    try {
+      return await db.select().from(miniApps);
+    } catch (error) {
+      console.error("Database error in getMiniApps:", error);
+      return [];
+    }
   }
 
   async seedMiniApps() {
-    const count = await db.select().from(miniApps);
-    if (count.length === 0) {
-      await db.insert(miniApps).values([
-        { name: "Flappy Droid", description: "Classic flying game", category: "Game", appUrl: "/miniapps/game", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=flappy" },
-        { name: "DeFi Swap", description: "Swap tokens instantly", category: "Finance", appUrl: "/miniapps/swap", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=swap" },
-        { name: "Cloud Terminal", description: "Access your VM", category: "Utility", appUrl: "/miniapps/terminal", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=term" },
-      ]);
+    try {
+      const count = await db.select().from(miniApps);
+      if (count.length === 0) {
+        await db.insert(miniApps).values([
+          { name: "Flappy Droid", description: "Classic flying game", category: "Game", appUrl: "/miniapps/game", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=flappy" },
+          { name: "DeFi Swap", description: "Swap tokens instantly", category: "Finance", appUrl: "/miniapps/swap", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=swap" },
+          { name: "Cloud Terminal", description: "Access your VM", category: "Utility", appUrl: "/miniapps/terminal", iconUrl: "https://api.dicebear.com/9.x/pixel-art/svg?seed=term" },
+        ]);
+      }
+    } catch (error) {
+      console.error("Error seeding mini apps:", error);
     }
   }
 
