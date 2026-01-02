@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { MessageSquare, Wallet, Grid, Cloud, LogOut, Menu } from "lucide-react";
+import { MessageSquare, Wallet, Grid, Cloud, LogOut, Menu, Globe } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
